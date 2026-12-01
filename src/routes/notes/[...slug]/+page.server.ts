@@ -1,15 +1,8 @@
 import { S3Client, S3Errors } from '@bradenmacdonald/s3-lite-client'
 import { error as sveltekitError } from '@sveltejs/kit'
-import rehypeSanitize from 'rehype-sanitize'
-import rehypeStringify from 'rehype-stringify'
-import remarkParse from 'remark-parse'
-import remarkGfm from 'remark-gfm'
-import remarkRehype from 'remark-rehype'
-import rehypeSlug from 'rehype-slug'
-import { unified } from 'unified'
-import type { VFile } from 'vfile'
 import matter from 'gray-matter'
-import { getHighlighter, rehypeShikiFromHighlighter } from '#lib/highlighter.js'
+
+import { renderMarkdown } from '#lib/markdown.js'
 
 import type { PageServerLoadEvent, PageServerLoad } from './$types.js'
 
@@ -77,22 +70,9 @@ export const load: PageServerLoad = async ({ params, url }: PageServerLoadEvent)
     }
   }
 
-  let processedContent: VFile
+  let htmlContent = ''
   try {
-    processedContent = await unified()
-      .use(remarkParse)
-      .use(remarkGfm)
-      .use(remarkRehype)
-      .use(rehypeSanitize)
-      .use(rehypeSlug)
-      .use(rehypeShikiFromHighlighter, await getHighlighter(), {
-        inline: 'tailing-curly-colon',
-        theme: 'dracula',
-        lazy: true,
-        fallbackLanguage: 'text'
-      })
-      .use(rehypeStringify)
-      .process(content)
+    htmlContent = await renderMarkdown(content)
   } catch (error) {
     console.error('Error processing content', error)
     sveltekitError(
@@ -101,10 +81,8 @@ export const load: PageServerLoad = async ({ params, url }: PageServerLoadEvent)
     )
   }
 
-  const htmlContent = processedContent.value
-
   return {
-    content: htmlContent as string,
+    content: htmlContent,
     meta: metaWithoutPassword as ArticleMetadata
   }
 }
