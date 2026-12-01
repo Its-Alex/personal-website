@@ -43,7 +43,6 @@
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.14.0",
     "gray-matter": "4.0.3",
-    "mdsvex": "0.12.8",
     "prettier": "3.10.1",
     "prettier-plugin-svelte": "4.2.0",
     "prettier-plugin-tailwindcss": "0.8.1",
