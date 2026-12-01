@@ -37,9 +37,9 @@
       <div class="markdown-description text-center">
         <p class="m-3 text-lg font-semibold">I'm Alexandre.</p>
         <p class="m-3 text-lg">
-          <a href="https://fr.wikipedia.org/wiki/Software_craftsmanship" rel="noopener"
-            >Software craftsman</a
-          >
+          <a href="https://fr.wikipedia.org/wiki/Software_craftsmanship" rel="noopener">
+            Software craftsman
+          </a>
           currently at
           <a href="https://www.xxiiai.com/" rel="noopener">XXII</a>.
         </p>
