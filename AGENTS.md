@@ -32,6 +32,8 @@ Prettier rules (`.prettierrc`): no semicolons, single quotes, no tabs, `printWid
 
 `pnpm audit --audit-level high` runs in CI, so a new high or critical advisory fails the build until it is fixed or explicitly downgraded.
 
+`overrides.tar` in `pnpm-workspace.yaml` forces tar 8 under `@sveltejs/adapter-vercel` → `@vercel/nft` → `@mapbox/node-pre-gyp`, which still declares `tar@^7` while 7.x carries a high advisory. Drop it once `@mapbox/node-pre-gyp` depends on tar 8.
+
 ## Architecture quirks an agent will get wrong
 
 - **Config lives in `vite.config.ts`** (SvelteKit 3 dropped `svelte.config.js`; do not recreate it): `sveltekit({...})` options, mdsvex preprocessing and the adapter. `$lib` no longer exists — use `#lib/...` with the file extension (`package.json#imports`).
