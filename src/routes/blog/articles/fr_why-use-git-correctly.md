@@ -10,7 +10,7 @@ published: true
 
 Media inside the **static** _folder_ is served from `/media`.
 
-This is a [link](google.fr) [`link`](google.fr)
+This is a [link](https://google.fr) [`link`](https://google.fr)
 
 ![Svelte](/favicon/favicon-48x48.png)
 
