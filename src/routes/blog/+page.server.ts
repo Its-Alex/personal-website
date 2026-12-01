@@ -1,55 +1,19 @@
+import matter from 'gray-matter'
+
+import { articleSlugFromPath, toArticleMetadata } from '#lib/articles.js'
 import type { ArticleMetadata } from '#lib/types/articles.js'
 
-export async function load(): Promise<{
-  articles: ArticleMetadata[]
-}> {
-  let articles: ArticleMetadata[] = []
+const articleSources = import.meta.glob<string>('/src/routes/blog/articles/**/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+})
 
-  const paths = import.meta.glob('/src/routes/blog/articles/**/*.md', { eager: true })
+export function load(): { articles: ArticleMetadata[] } {
+  const articles = Object.entries(articleSources)
+    .map(([path, source]) => toArticleMetadata(matter(source).data, articleSlugFromPath(path)))
+    .filter((article): article is ArticleMetadata => article !== null && article.published)
+    .sort((first, second) => second.publishDate.getTime() - first.publishDate.getTime())
 
-  for (const path in paths) {
-    const file = paths[path]
-    const slug = `${path.split('/').at(-1)?.replace('.md', '').replaceAll('_', '/')}`
-
-    if (
-      typeof slug === 'string' &&
-      file !== undefined &&
-      file !== null &&
-      typeof file === 'object' &&
-      'metadata' in file &&
-      file.metadata !== null &&
-      typeof file.metadata === 'object' &&
-      'publishDate' in file.metadata &&
-      typeof file.metadata.publishDate === 'string' &&
-      'lastUpdateDate' in file.metadata &&
-      typeof file.metadata.lastUpdateDate === 'string' &&
-      'title' in file.metadata &&
-      typeof file.metadata.title === 'string' &&
-      'description' in file.metadata &&
-      typeof file.metadata.description === 'string' &&
-      'published' in file.metadata &&
-      typeof file.metadata.published === 'boolean'
-    ) {
-      const article: ArticleMetadata = {
-        title: file.metadata.title,
-        description: file.metadata.description,
-        published: file.metadata.published,
-        slug,
-        publishDate: new Date(file.metadata.publishDate),
-        lastUpdateDate: new Date(file.metadata.lastUpdateDate)
-      }
-
-      if (article.published) {
-        articles.push(article)
-      }
-    }
-  }
-
-  articles = articles.sort(
-    (first, second) => second.publishDate.getTime() - first.publishDate.getTime()
-  )
-
-  return {
-    articles
-  }
+  return { articles }
 }

@@ -13,8 +13,16 @@ export const config = {
   ]
 }
 
+function queryLanguage(url: URL): string | null {
+  try {
+    return url.searchParams.get('queryLanguage')
+  } catch {
+    // SvelteKit throws on searchParams for prerendered pages, in dev as well as at build time.
+    return null
+  }
+}
+
 // Resolution order: ?queryLanguage → `lang` cookie → Accept-Language → initLocale.
 export const { handle, load, use, get } = defineI18n(config, {
-  preferredLocale: (event) =>
-    event.url.searchParams.get('queryLanguage') ?? event.cookies?.get('lang')
+  preferredLocale: (event) => queryLanguage(event.url) ?? event.cookies?.get('lang')
 })
