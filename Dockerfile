@@ -1,4 +1,4 @@
-# Digests pin both images to Node 26.12.1; the tags alone float over patch releases.
+# Digests pin both images; the tags alone float over patch releases.
 FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 
 WORKDIR /app
@@ -16,7 +16,7 @@ RUN npm install -g pnpm@12.14.0 \
     && pnpm install --frozen-lockfile \
     && pnpm run build
 
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:a84242e747fbb5aaaa0180c273b6f7130ca34b3300082192ef58eea96089eb3c
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661
 
 ENV PORT=8000
 EXPOSE 8000
