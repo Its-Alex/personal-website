@@ -53,4 +53,4 @@ Prettier rules (`.prettierrc`): no semicolons, single quotes, no tabs, `printWid
 
 ## Release
 
-Pushes to `master` on `Its-Alex/personal-website` build and push `itsalex/personal-website:stable` via the `release` job. Dockerfile is multi-stage: `node:26.12-alpine` builder → `gcr.io/distroless/nodejs26-debian13:nonroot` runtime; `node` is the entrypoint, `CMD` is `/build/index.js`.
+Pushes to `master` on `Its-Alex/personal-website` build and push `itsalex/personal-website:stable` via the `release` job. Dockerfile is multi-stage: `node:26-alpine` builder → `gcr.io/distroless/nodejs26-debian13:nonroot` runtime; `node` is the entrypoint, `CMD` is `/build/index.js`.
